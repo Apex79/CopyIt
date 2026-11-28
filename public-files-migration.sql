@@ -14,12 +14,15 @@ CREATE TABLE IF NOT EXISTS private_auth.administrators (
 
 ALTER TABLE private_auth.administrators ENABLE ROW LEVEL SECURITY;
 
--- Seed existing authorized administrator from auth.users
-INSERT INTO private_auth.administrators (user_id, email)
-SELECT id, email
-FROM auth.users
-WHERE id = '7a3e574f-fc41-401f-8a02-c9cbe18a598e'
-ON CONFLICT (user_id) DO NOTHING;
+-- Seed authorized administrator(s) after creating the user in Authentication -> Users.
+-- Do NOT hardcode real production UUIDs or emails in committed migration files.
+-- Option A (recommended): Run this manually in the SQL Editor replacing <ADMIN_USER_UUID>:
+--   INSERT INTO private_auth.administrators (user_id, email)
+--   SELECT id, email
+--   FROM auth.users
+--   WHERE id = '<ADMIN_USER_UUID>'
+--   ON CONFLICT (user_id) DO NOTHING;
+-- Option B: Set app_metadata.role = 'admin' on the administrator account in Supabase Auth.
 
 -- 3. Administrator verification helper in non-exposed schema
 CREATE OR REPLACE FUNCTION private_auth.is_admin()

@@ -1,44 +1,46 @@
 # CopyIt
 
-A modern document publishing platform. Upload or paste formatted documents and text, preview them, and publish one selected document. Public users can then view the published content and copy it with one click.
+A modern document publishing, clipboard sharing, and dual-storage file sharing web application built with React, TypeScript, Vite, Tailwind CSS v4, and Supabase.
 
-## Quick Start
+Administrators can author or upload rich documents, publish one active document to the homepage, manage **Private Storage**, publish downloadable **Public Files**, transfer files cleanly between Private and Public buckets, and generate clean CopyIt-branded sharing links (`/f/:fileId`). Public visitors can read the published document, copy formatted content with one click, browse/search/preview supported public files, and download shared files without signing in.
 
-### 1. Prerequisites
+## Features
+
+- **Published Documents (`/`)** — Upload (`PDF`, `DOCX`, `ODT`, `TXT`, `MD`) or author rich documents with TipTap, preview formatting before publishing, and publish one live document at a time with real-time updates via Supabase Realtime and one-click HTML + plain-text **Copy All**.
+- **Public File Sharing (`/files`)** — Unauthenticated visitors can browse, search, preview supported safe formats (common raster images, canvas-rendered PDFs via `pdfjs-dist`, and escaped plain text), download with original filenames, and copy branded sharing URLs.
+- **Branded File Sharing Links (`/f/:fileId`)** — Dedicated public download page on CopyIt's own domain backed exclusively by `public_files` metadata, returning a clean unavailable state when a file is deleted or moved back to Private Storage.
+- **Dual Storage Management (`/admin-panel/private-files`)** — Switch between **Private Files** (authenticated admin vault with drag-and-drop and clipboard paste-to-upload) and **Public Files** (admin-managed public downloads with confirmation before publishing).
+- **Bidirectional Public / Private Transfers** — Move files cleanly between Private and Public Storage with collision-safe paths, database/storage consistency checks, and batch **Delete All** with partial-failure recovery.
+- **PWA Support** — Installable web app (`vite-plugin-pwa`) with offline static shell caching while strictly excluding admin routes, Supabase auth tokens, database queries, and storage payloads from service-worker runtime caching.
+- **Mobile-Responsive & Theme-Aware UI** — macOS-inspired green/sage interface with Light, System, and Dark modes, portal-positioned Radix dropdown menus, safe-area support (`viewport-fit=cover`), and responsive layouts down to 320px viewports.
+
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript, React Router DOM, Vite, Tailwind CSS v4
+- **UI Primitives & Icons:** Radix UI (`@radix-ui/react-dropdown-menu`), Lucide React
+- **Editor & Sanitization:** TipTap v3, DOMPurify
+- **Document & File Processing:** `mammoth` (DOCX), `pdfjs-dist` (PDF extraction & preview), `jszip` (ODT), `marked` (Markdown)
+- **Backend:** Supabase (Authentication, PostgreSQL with RLS, Storage buckets, Realtime)
+- **PWA & Hosting:** `vite-plugin-pwa`, Vercel (`vercel.json` SPA rewrites & service worker headers)
+
+## Prerequisites
 
 - Node.js 18+
-- A [Supabase](https://supabase.com) account
+- A [Supabase](https://supabase.com) project
 
-### 2. Supabase Setup
+## Local Setup
 
-#### Create a Supabase Project
+### 1. Clone & Install
 
-1. Go to [supabase.com](https://supabase.com) and create a new project
-2. Note your **Project URL** and **anon public key** from Settings → API
+```bash
+git clone https://github.com/Apex79/CopyIt.git
+cd CopyIt
+npm install
+```
 
-#### Run the Database Migration
+### 2. Configure Environment Variables
 
-1. Go to the **SQL Editor** in your Supabase dashboard
-2. Paste the contents of `supabase-setup.sql` and run it
-3. This creates the `documents` table, RLS policies, triggers, and storage policies
-
-#### Create the Storage Bucket
-
-1. Go to **Storage** in your Supabase dashboard
-2. Click **New Bucket**
-3. Name it `documents`
-4. Keep it **Private** (not public)
-
-#### Create the Admin User
-
-1. Go to **Authentication** → **Users** in your Supabase dashboard
-2. Click **Add User** → **Create New User**
-3. Enter your admin email and password
-4. This is the only account that can access the admin panel
-
-### 3. Environment Variables
-
-Copy `.env.example` to `.env` and fill in your Supabase credentials:
+Copy `.env.example` to `.env` and set your Supabase Project URL and public anon key:
 
 ```bash
 cp .env.example .env
@@ -49,100 +51,54 @@ VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
-> ⚠️ Never expose your `SUPABASE_SERVICE_ROLE_KEY` in frontend code.
+> Never place `SUPABASE_SERVICE_ROLE_KEY` or database passwords in frontend code or `.env` variables prefixed with `VITE_`.
 
-### 4. Install & Run
+### 3. Run Database & Storage Migrations
+
+Execute the three SQL scripts in your Supabase Dashboard **SQL Editor** in order:
+
+1. **`supabase-setup.sql`** — Creates the `public.documents` table, indexes, RLS policies, single-published-document trigger, Realtime publication, and `documents` storage policies.
+   - Create a **private** Storage bucket named `documents` in Supabase Dashboard → Storage if it does not already exist.
+2. **`private-files-migration.sql`** — Creates the `public.private_files` table, authenticated-only RLS policies, and the **private** `private-files` storage bucket (`anon` has zero access).
+3. **`public-files-migration.sql`** — Creates the non-exposed `private_auth` schema (`private_auth.administrators`, `private_auth.is_admin()`), `public.public_files` table with least-privilege column grants for `anon`, admin-only write/delete RLS policies, and the `public-files` storage bucket (`50 MB` limit).
+
+### 4. Configure the Administrator Account
+
+1. In Supabase Dashboard → **Authentication** → **Users**, create your administrator user with email and password.
+2. Copy the new user's UUID and authorize them as an administrator in the **SQL Editor**:
+
+```sql
+INSERT INTO private_auth.administrators (user_id, email)
+SELECT id, email
+FROM auth.users
+WHERE id = '<YOUR_ADMIN_USER_UUID>'
+ON CONFLICT (user_id) DO NOTHING;
+```
+
+*(Alternatively, assign `app_metadata.role = 'admin'` to that user in Supabase Auth.)*
+
+### 5. Run Locally
 
 ```bash
-npm install
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`.
+Available scripts:
 
-## Usage
+- `npm run dev` — Start Vite development server
+- `npm run lint` — Run `oxlint`
+- `npm run build` — Run TypeScript type check (`tsc -b`) and build `dist/`
+- `npm run preview` — Preview the production build locally
 
-### Public Website
+## Deployment (Vercel)
 
-- Visit `/` to see the currently published document
-- Click **"Copy All"** to copy the complete content to clipboard
-- Works without any login
+1. Push the repository to GitHub or import it in Vercel.
+2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Project Settings → Environment Variables.
+3. Deploy. [vercel.json](vercel.json) configures SPA rewrites for routes such as `/files`, `/f/:fileId`, and `/admin-panel/*`, along with `Cache-Control` headers for `/sw.js` and `/manifest.webmanifest`.
 
-### Admin Panel
+## Security Notes
 
-1. Navigate to `/admin-panel` (or `/admin-panel/login`)
-2. Sign in with your admin credentials
-3. **Upload** a document (PDF, DOCX, ODT, TXT, MD) or **paste** content
-4. **Preview** the document to verify formatting
-5. **Publish** to make it live on the public homepage
-6. Only one document can be published at a time
-
-## Features
-
-- 📄 **Multi-format support** — PDF, DOCX, ODT, TXT, Markdown
-- 🎨 **Rich text editor** — Headings, lists, tables, code blocks, formatting
-- 📋 **One-click copy** — Copies both rich HTML and plain text
-- 🔄 **Real-time updates** — Public page updates automatically via Supabase Realtime
-- 🌓 **Dark mode** — System preference detection + manual toggle
-- 📱 **Responsive** — Desktop, tablet, and mobile layouts
-- 🔒 **Secure** — Supabase Auth + Row Level Security
-- ✨ **macOS-inspired UI** — Rounded corners, soft shadows, glass effects
-
-## Tech Stack
-
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS v4
-- **Backend:** Supabase (Auth, PostgreSQL, Storage, Realtime)
-- **Editor:** TipTap
-- **Icons:** Lucide React
-- **Document Processing:** mammoth (DOCX), pdfjs-dist (PDF), JSZip (ODT), marked (Markdown)
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── admin/          # Admin panel components
-│   │   ├── AdminDashboard.tsx
-│   │   ├── AdminLogin.tsx
-│   │   ├── DocumentEditor.tsx
-│   │   ├── DocumentLibrary.tsx
-│   │   ├── DocumentPreview.tsx
-│   │   └── FileUploader.tsx
-│   ├── public/         # Public-facing components
-│   │   ├── CopyButton.tsx
-│   │   ├── DocumentHeader.tsx
-│   │   ├── DocumentViewer.tsx
-│   │   ├── EmptyState.tsx
-│   │   └── Navbar.tsx
-│   └── shared/         # Shared UI components
-│       ├── ConfirmDialog.tsx
-│       ├── LoadingStates.tsx
-│       └── ThemeToggle.tsx
-├── hooks/              # Custom React hooks
-│   ├── useAuth.tsx
-│   ├── useDocuments.ts
-│   └── useTheme.tsx
-├── lib/                # Utility libraries
-│   ├── clipboard.ts
-│   ├── documentProcessor.ts
-│   └── supabase.ts
-├── pages/              # Route pages
-│   ├── AdminDashboardPage.tsx
-│   ├── AdminLayout.tsx
-│   ├── AdminLoginPage.tsx
-│   ├── EditDocumentPage.tsx
-│   ├── NewDocumentPage.tsx
-│   └── PublicHome.tsx
-├── types/
-│   └── index.ts
-├── App.tsx
-├── main.tsx
-└── index.css
-```
-
-## Security
-
-- Only the Supabase **anon key** is used in the frontend (safe for browser)
-- Row Level Security (RLS) ensures public users can only read published documents
-- Admin routes are protected by Supabase authentication
-- The `SUPABASE_SERVICE_ROLE_KEY` is **never** exposed to the client
+- Only `VITE_SUPABASE_URL` and the public `VITE_SUPABASE_ANON_KEY` are bundled into the frontend client.
+- Public visitors have read-only access to published `documents` and `public_files` metadata; `private_files` and the `private-files` bucket are inaccessible to `anon`.
+- Administrator write/move/delete mutations on `public_files` and storage buckets are enforced server-side via `private_auth.is_admin()` and Supabase RLS policies.
+- Uploaded active web formats (e.g., HTML, SVG, scripts) are never rendered inline by the preview modal.

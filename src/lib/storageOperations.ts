@@ -19,13 +19,8 @@ export interface DeleteAllResult {
   error?: string;
 }
 
-export interface FileTransferError extends Error {
-  warning?: string;
-  partialSuccess?: boolean;
-}
-
-export type StorageBucketName = 'private-files' | 'public-files';
-export type FileTableName = 'private_files' | 'public_files';
+type StorageBucketName = 'private-files' | 'public-files';
+type FileTableName = 'private_files' | 'public_files';
 
 function isNetworkError(err: unknown): boolean {
   if (!err || typeof err !== 'object') return false;
@@ -42,7 +37,7 @@ function isNetworkError(err: unknown): boolean {
   );
 }
 
-export function buildUniqueStoragePath(prefix: string, fileName: string): string {
+function buildUniqueStoragePath(prefix: string, fileName: string): string {
   const timestamp = Date.now();
   const suffix =
     typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -52,7 +47,7 @@ export function buildUniqueStoragePath(prefix: string, fileName: string): string
   return `${prefix}/${timestamp}_${suffix}_${safeName}`;
 }
 
-export async function ensureActiveAdminSession(): Promise<Session> {
+async function ensureActiveAdminSession(): Promise<Session> {
   const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
   let activeSession = sessionData?.session;
 

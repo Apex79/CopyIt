@@ -16,15 +16,6 @@ export interface Document {
 export type DocumentInsert = Omit<Document, 'id' | 'created_at' | 'updated_at' | 'published_at'>;
 export type DocumentUpdate = Partial<Omit<Document, 'id' | 'created_at'>>;
 
-export interface UploadedFile {
-  file: File;
-  name: string;
-  type: string;
-  size: number;
-}
-
-export type ContentType = 'html' | 'markdown' | 'plain_text';
-
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 export type StorageScope = 'private' | 'public';

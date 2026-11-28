@@ -11,7 +11,7 @@ import { supabase } from './supabase';
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB (Supabase Storage limit)
 
-export type PreviewCategory = 'image' | 'pdf' | 'text' | null;
+type PreviewCategory = 'image' | 'pdf' | 'text' | null;
 
 const SAFE_RASTER_EXTENSIONS = new Set([
   'png',
@@ -257,7 +257,7 @@ export function getMimeTypeFromFileName(fileName: string): string {
   }
 }
 
-export function isPotentiallyActiveFile(mimeType: string, fileName: string): boolean {
+function isPotentiallyActiveFile(mimeType: string, fileName: string): boolean {
   const ext = getFileExt(fileName);
   const mime = (mimeType || '').toLowerCase();
   if (ACTIVE_EXTENSIONS.has(ext)) return true;
@@ -330,14 +330,14 @@ export function getIsMac(): boolean {
   );
 }
 
-export function isGenericImageFileName(fileName: string): boolean {
+function isGenericImageFileName(fileName: string): boolean {
   if (!fileName || !fileName.trim()) return true;
   const name = fileName.trim().toLowerCase();
   if (name === 'blob' || name === 'image' || name === 'untitled') return true;
   return /^image\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(name);
 }
 
-export function getExtensionFromMime(mimeType: string): string {
+function getExtensionFromMime(mimeType: string): string {
   switch (mimeType) {
     case 'image/jpeg':
       return 'jpg';

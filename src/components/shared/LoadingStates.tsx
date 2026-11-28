@@ -48,13 +48,3 @@ export function TableSkeleton({ rows = 5 }: { rows?: number }) {
     </div>
   );
 }
-
-export function CardSkeleton() {
-  return (
-    <div className="macos-card p-6 space-y-3">
-      <div className="skeleton h-4 w-24" />
-      <div className="skeleton h-6 w-40" />
-      <div className="skeleton h-3 w-32" />
-    </div>
-  );
-}

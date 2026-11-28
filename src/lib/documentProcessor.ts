@@ -360,14 +360,6 @@ async function processText(file: File): Promise<{ content: string; contentType: 
 }
 
 /**
- * Convert Markdown string to HTML
- */
-export async function markdownToHtml(markdown: string): Promise<string> {
-  const html = await marked(markdown);
-  return sanitizeHtml(html);
-}
-
-/**
  * Escape HTML special characters
  */
 function escapeHtml(text: string): string {

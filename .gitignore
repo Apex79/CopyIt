@@ -7,20 +7,38 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & Build output
 node_modules
 dist
 dist-ssr
 dev-dist
-*.local
+
+# Environment files
 .env
+.env.*
+!.env.example
+*.local
+
+# Local deployment configuration
+.vercel/
+.supabase/
+supabase/.temp/
+
+# Temporary files
+scratch/
+*.tmp
+*.tsbuildinfo
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# OS artifacts
+.DS_Store
+Thumbs.db
