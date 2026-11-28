@@ -36,7 +36,7 @@ export function CopyButton({ htmlContent, variant = 'primary' }: CopyButtonProps
       <button
         onClick={handleCopy}
         disabled={state === 'copied'}
-        className={`fixed bottom-6 right-6 z-30 p-3.5 rounded-full shadow-lg transition-all duration-200 cursor-pointer ${
+        className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 mb-[env(safe-area-inset-bottom)] z-30 p-3.5 rounded-full shadow-lg transition-all duration-200 cursor-pointer ${
           state === 'copied'
             ? 'bg-[#176B48] text-white shadow-[0_4px_16px_rgba(23,107,72,0.4)] scale-95'
             : state === 'error'
@@ -104,7 +104,7 @@ export function CopyButton({ htmlContent, variant = 'primary' }: CopyButtonProps
     <button
       onClick={handleCopy}
       disabled={state === 'copied'}
-      className={`inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full font-medium text-sm transition-all duration-200 cursor-pointer select-none ${
+      className={`inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-6 py-2.5 rounded-full font-medium text-sm transition-all duration-200 cursor-pointer select-none ${
         state === 'copied'
           ? 'bg-[#176B48] text-white shadow-[0_2px_8px_rgba(23,107,72,0.3)] scale-[0.98]'
           : state === 'error'

@@ -7,7 +7,7 @@ export function AdminLoginPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-surface-50 dark:bg-surface-950">
+      <div className="min-h-dvh flex items-center justify-center bg-surface-50 dark:bg-surface-950">
         <div className="w-8 h-8 border-2 border-primary-200 dark:border-primary-800 border-t-primary-600 rounded-full animate-spin" />
       </div>
     );

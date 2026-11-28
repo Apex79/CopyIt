@@ -33,7 +33,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
       {/* Toast container */}
       <div
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 items-center pointer-events-none"
+        className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 items-center pointer-events-none w-[calc(100vw-1.5rem)] sm:w-auto max-w-sm pb-[env(safe-area-inset-bottom)]"
         aria-live="polite"
       >
         {toasts.map((toast) => (
@@ -66,11 +66,11 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
 
   return (
     <div
-      className={`pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-lg animate-scale-in max-w-sm ${bgColors[toast.type]}`}
+      className={`pointer-events-auto flex items-center gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl border shadow-lg animate-scale-in w-full sm:w-auto max-w-sm ${bgColors[toast.type]}`}
       role="alert"
     >
       {icons[toast.type]}
-      <span className="text-sm font-medium text-surface-800 dark:text-surface-200">
+      <span className="text-xs sm:text-sm font-medium text-surface-800 dark:text-surface-200 flex-1 min-w-0 break-words">
         {toast.message}
       </span>
       <button

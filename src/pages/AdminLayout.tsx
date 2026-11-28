@@ -75,7 +75,7 @@ export function AdminLayout() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-surface-50 dark:bg-surface-950">
+      <div className="min-h-dvh flex items-center justify-center bg-surface-50 dark:bg-surface-950">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-primary-200 dark:border-primary-800 border-t-primary-600 rounded-full animate-spin" />
           <span className="text-sm text-surface-500 dark:text-surface-400">Loading...</span>
@@ -94,7 +94,7 @@ export function AdminLayout() {
     location.pathname === '/admin-panel';
 
   return (
-    <div className="min-h-screen bg-[#EEF6F1] dark:bg-[#0D1612] flex flex-col">
+    <div className="min-h-dvh bg-[#EEF6F1] dark:bg-[#0D1612] flex flex-col pb-[env(safe-area-inset-bottom)]">
       {/* Top navigation remains stationary and never flickers/slides */}
       {isMainAdminSection && <AdminNavbar />}
 

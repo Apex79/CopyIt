@@ -3,7 +3,15 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './hooks/useAuth';
 import { ThemeProvider } from './hooks/useTheme';
 import { ToastProvider } from './components/shared/Toast';
+import { PublicLayout } from './pages/PublicLayout';
 import { PublicHome } from './pages/PublicHome';
+
+const PublicFilesPage = lazy(() =>
+  import('./pages/PublicFilesPage').then((m) => ({ default: m.PublicFilesPage }))
+);
+const PublicFileSharePage = lazy(() =>
+  import('./pages/PublicFileSharePage').then((m) => ({ default: m.PublicFileSharePage }))
+);
 
 // Lazy-load admin routes for code splitting
 const AdminLoginPage = lazy(() =>
@@ -43,8 +51,29 @@ export default function App() {
         <ToastProvider>
           <BrowserRouter>
             <Routes>
-              {/* Public routes */}
-              <Route path="/" element={<PublicHome />} />
+              {/* Public routes with stationary navbar and sliding tabs */}
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<PublicHome />} />
+                <Route
+                  path="/files"
+                  element={
+                    <Suspense fallback={<AdminFallback />}>
+                      <PublicFilesPage />
+                    </Suspense>
+                  }
+                />
+                <Route path="/public-files" element={<Navigate to="/files" replace />} />
+              </Route>
+
+              {/* Branded Public File Sharing Page */}
+              <Route
+                path="/f/:fileId"
+                element={
+                  <Suspense fallback={<AdminFallback />}>
+                    <PublicFileSharePage />
+                  </Suspense>
+                }
+              />
 
               {/* Admin routes (lazy-loaded) */}
               <Route

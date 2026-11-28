@@ -89,7 +89,7 @@ export function FileUploader({ onFileProcessed, onCancel }: FileUploaderProps) {
       {/* Drop zone */}
       {!selectedFile && (
         <div
-          className={`relative border-2 border-dashed rounded-[var(--radius-macos)] p-10 text-center transition-all duration-200 cursor-pointer ${
+          className={`relative border-2 border-dashed rounded-[var(--radius-macos)] p-6 sm:p-10 text-center transition-all duration-200 cursor-pointer ${
             dragActive
               ? 'drop-zone-active border-primary-400'
               : 'border-surface-300 dark:border-surface-600 hover:border-primary-400 dark:hover:border-primary-500 hover:bg-surface-50 dark:hover:bg-surface-800/50'

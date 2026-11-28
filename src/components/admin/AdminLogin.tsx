@@ -32,7 +32,7 @@ export function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 bg-surface-50 dark:bg-surface-950 py-12">
+    <div className="min-h-dvh flex flex-col items-center justify-center px-3 sm:px-4 bg-surface-50 dark:bg-surface-950 py-8 sm:py-12">
       <div className="w-full max-w-md">
         {/* Top bar with Theme toggle */}
         <div className="flex justify-end mb-4">
@@ -44,7 +44,7 @@ export function AdminLogin() {
           {/* Decorative Traffic Lights */}
           <MacosWindowHeader title="CopyIt — Admin Authentication" />
 
-          <div className="p-8 sm:p-10">
+          <div className="p-6 sm:p-10">
             {/* Logo & Heading */}
             <div className="flex flex-col items-center mb-8">
               <div className="w-14 h-14 rounded-2xl bg-[#22A06B] flex items-center justify-center mb-4 shadow-md shadow-[#22A06B]/25">

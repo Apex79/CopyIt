@@ -27,6 +27,8 @@ export type ContentType = 'html' | 'markdown' | 'plain_text';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
+export type StorageScope = 'private' | 'public';
+
 export interface PrivateFile {
   id: string;
   file_name: string;
@@ -36,6 +38,17 @@ export interface PrivateFile {
   created_at: string;
   updated_at: string;
   uploaded_by: string | null;
+}
+
+export interface PublicFile {
+  id: string;
+  file_name: string;
+  storage_path: string;
+  file_size: number;
+  mime_type: string;
+  created_at: string;
+  updated_at?: string;
+  created_by?: string | null;
 }
 
 export interface UploadErrorDetails {
@@ -51,4 +64,3 @@ export interface UploadErrorDetails {
   httpStatus?: number;
   timestamp: string;
 }
-

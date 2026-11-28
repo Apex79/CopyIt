@@ -258,14 +258,14 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/40 backdrop-blur-xs animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-24 px-3 sm:px-4 bg-black/40 backdrop-blur-xs animate-fade-in"
       onClick={() => onOpenChange(false)}
       role="dialog"
       aria-modal="true"
       aria-label="Command Palette"
     >
       <div
-        className="w-full max-w-xl bg-white dark:bg-[#131E18] rounded-2xl shadow-2xl border border-[#DCE8E0] dark:border-white/10 overflow-hidden flex flex-col max-h-[80vh] animate-scale-in"
+        className="w-full max-w-xl bg-white dark:bg-[#131E18] rounded-2xl shadow-2xl border border-[#DCE8E0] dark:border-white/10 overflow-hidden flex flex-col max-h-[85dvh] animate-scale-in"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >

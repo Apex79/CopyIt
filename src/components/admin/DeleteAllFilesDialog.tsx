@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 
 interface DeleteAllFilesDialogProps {
@@ -7,6 +8,9 @@ interface DeleteAllFilesDialogProps {
   loading: boolean;
   progressText?: string;
   errorMessage?: string | null;
+  storageTitle?: string;
+  storageDescription?: string;
+  confirmButtonLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -17,6 +21,9 @@ export function DeleteAllFilesDialog({
   loading,
   progressText,
   errorMessage,
+  storageTitle = 'Delete all private files?',
+  storageDescription = 'This will permanently delete all files currently stored in your Private Files section. This action cannot be undone.',
+  confirmButtonLabel = 'Delete All Files',
   onConfirm,
   onCancel,
 }: DeleteAllFilesDialogProps) {
@@ -40,9 +47,9 @@ export function DeleteAllFilesDialog({
     }
   };
 
-  return (
+  const content = (
     <div
-      className="modal-backdrop"
+      className="modal-backdrop z-50"
       onClick={() => {
         if (!loading) onCancel();
       }}
@@ -51,28 +58,28 @@ export function DeleteAllFilesDialog({
       aria-labelledby="delete-all-title"
     >
       <div
-        className="macos-card w-full max-w-md p-6 animate-scale-in"
+        className="macos-card w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto p-4 sm:p-6 animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex items-start gap-3">
+        <div className="flex items-start justify-between gap-2.5 mb-4">
+          <div className="flex items-start gap-3 min-w-0 flex-1">
             <div className="p-2.5 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex-shrink-0">
               <AlertTriangle size={22} />
             </div>
-            <div>
-              <h3 id="delete-all-title" className="font-semibold text-lg text-surface-900 dark:text-surface-100">
-                Delete all private files?
+            <div className="min-w-0 flex-1">
+              <h3 id="delete-all-title" className="font-semibold text-base sm:text-lg text-surface-900 dark:text-surface-100 break-words">
+                {storageTitle}
               </h3>
-              <p className="mt-1.5 text-sm text-surface-600 dark:text-surface-400 leading-relaxed">
-                This will permanently delete all files currently stored in your Private Files section. This action cannot be undone.
+              <p className="mt-1.5 text-sm text-surface-600 dark:text-surface-400 leading-relaxed break-words">
+                {storageDescription}
               </p>
             </div>
           </div>
           <button
             onClick={onCancel}
             disabled={loading}
-            className="macos-btn-ghost p-1.5 disabled:opacity-40"
+            className="macos-btn-ghost p-1.5 shrink-0 disabled:opacity-40"
             aria-label="Close dialog"
           >
             <X size={16} />
@@ -127,12 +134,12 @@ export function DeleteAllFilesDialog({
         )}
 
         {/* Actions */}
-        <div className="flex items-center justify-end gap-3 pt-2 border-t border-surface-100 dark:border-surface-800">
+        <div className="flex flex-wrap-reverse sm:flex-nowrap items-center justify-end gap-2.5 sm:gap-3 pt-2 border-t border-surface-100 dark:border-surface-800">
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="macos-btn-secondary text-sm disabled:opacity-50"
+            className="macos-btn-secondary text-sm min-h-[42px] flex-1 sm:flex-initial disabled:opacity-50"
           >
             Cancel
           </button>
@@ -140,7 +147,7 @@ export function DeleteAllFilesDialog({
             type="button"
             onClick={onConfirm}
             disabled={!isConfirmed || loading}
-            className="macos-btn-danger text-sm gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="macos-btn-danger text-sm min-h-[42px] flex-1 sm:flex-initial gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>
@@ -150,7 +157,7 @@ export function DeleteAllFilesDialog({
             ) : (
               <>
                 <Trash2 size={15} />
-                <span>Delete All Files</span>
+                <span>{confirmButtonLabel}</span>
               </>
             )}
           </button>
@@ -158,4 +165,9 @@ export function DeleteAllFilesDialog({
       </div>
     </div>
   );
+
+  if (typeof document !== 'undefined') {
+    return createPortal(content, document.body);
+  }
+  return content;
 }

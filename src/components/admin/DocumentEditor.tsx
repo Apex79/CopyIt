@@ -314,20 +314,20 @@ export function DocumentEditor({
       </div>
 
       {/* Actions */}
-      <div className="flex items-center justify-between pt-2">
+      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 pt-2">
         <button
           onClick={onCancel}
-          className="macos-btn-secondary"
+          className="macos-btn-secondary w-full sm:w-auto min-h-[42px]"
           disabled={saving}
         >
           Cancel
         </button>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
           {onPreview && (
             <button
               onClick={handlePreview}
-              className="macos-btn-secondary"
+              className="macos-btn-secondary w-full sm:w-auto min-h-[42px]"
               disabled={saving || !title.trim()}
             >
               <Eye size={15} />
@@ -336,7 +336,7 @@ export function DocumentEditor({
           )}
           <button
             onClick={handleSave}
-            className="macos-btn-primary"
+            className="macos-btn-primary w-full sm:w-auto min-h-[42px]"
             disabled={saving || !title.trim()}
           >
             {saving ? (

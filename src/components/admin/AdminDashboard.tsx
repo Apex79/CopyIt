@@ -102,11 +102,11 @@ export function AdminDashboard() {
     <div className="w-full">
 
       {/* Main content */}
-      <main className="max-w-[1200px] mx-auto px-4 sm:px-8 py-8">
+      <main className="max-w-[1200px] mx-auto px-3 sm:px-8 py-5 sm:py-8">
         {/* Stats cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
           {/* Published document */}
-          <div className="macos-card p-5 group hover:shadow-md transition-shadow">
+          <div className="macos-card p-4 sm:p-5 group hover:shadow-md transition-shadow min-w-0">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-medium uppercase tracking-wider text-surface-500 dark:text-surface-400">
                 Published Document
@@ -162,14 +162,14 @@ export function AdminDashboard() {
         </div>
 
         {/* Add new document */}
-        <div className="mb-8">
-          <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-4">
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-base sm:text-lg font-semibold text-surface-900 dark:text-surface-100 mb-3 sm:mb-4">
             Add New Document
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <button
               onClick={() => navigate('/admin-panel/documents/new?mode=upload')}
-              className="macos-card p-6 text-left hover:shadow-md transition-all group cursor-pointer border border-[#DCE8E0] dark:border-white/10 hover:border-[#22A06B]/50"
+              className="macos-card p-5 sm:p-6 text-left hover:shadow-md transition-all group cursor-pointer border border-[#DCE8E0] dark:border-white/10 hover:border-[#22A06B]/50"
             >
               <div className="w-10 h-10 rounded-xl bg-[#E1F3E9] dark:bg-[#176B48]/20 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
                 <Upload size={20} className="text-[#22A06B] dark:text-[#52C58F]" />

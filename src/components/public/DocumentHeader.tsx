@@ -21,13 +21,13 @@ export function DocumentHeader({ document, action }: DocumentHeaderProps) {
 
   return (
     <div className="animate-fade-in">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-surface-900 dark:text-surface-100 tracking-tight leading-tight">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-xl sm:text-3xl font-bold text-surface-900 dark:text-surface-100 tracking-tight leading-tight break-words [overflow-wrap:anywhere]">
             {document.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-3.5 mt-2.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E1F3E9] text-[#176B48] border border-[#22A06B]/20 dark:bg-[#176B48]/25 dark:text-[#5cb98e]">
               <CheckCircle2 size={12} />
               <span>Published Document</span>

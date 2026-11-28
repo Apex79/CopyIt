@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@radix-ui/react-dropdown-menu": "^2.2.1",
     "@supabase/supabase-js": "^2.117.2",
     "@tiptap/extension-code-block": "^3.31.3",
     "@tiptap/extension-link": "^3.31.3",

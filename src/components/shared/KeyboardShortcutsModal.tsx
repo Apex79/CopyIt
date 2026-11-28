@@ -81,18 +81,18 @@ export function KeyboardShortcutsModal({ open, onClose }: KeyboardShortcutsModal
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 backdrop-blur-xs animate-fade-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Keyboard Shortcuts"
     >
       <div
-        className="w-full max-w-md bg-white dark:bg-[#131E18] rounded-2xl shadow-2xl border border-[#DCE8E0] dark:border-white/10 overflow-hidden animate-scale-in"
+        className="w-full max-w-md max-h-[calc(100dvh-2rem)] flex flex-col bg-white dark:bg-[#131E18] rounded-2xl shadow-2xl border border-[#DCE8E0] dark:border-white/10 overflow-hidden animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#DCE8E0] dark:border-white/10 bg-[#FAFCFB] dark:bg-[#111A15]">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[#DCE8E0] dark:border-white/10 bg-[#FAFCFB] dark:bg-[#111A15]">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#E1F3E9] dark:bg-[#176B48]/20 flex items-center justify-center text-[#22A06B] dark:text-[#52C58F] shadow-xs">
               <Keyboard size={16} />

@@ -1,5 +1,12 @@
 import { Upload, Send, Eye, Globe, Trash2, Edit3, FileText, Clock, MoreHorizontal, Search } from 'lucide-react';
 import { useState } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from '../ui/dropdown-menu';
 import type { Document } from '../../types';
 
 interface DocumentLibraryProps {
@@ -113,7 +120,7 @@ export function DocumentLibrary({
       {filteredDocuments.map((doc) => (
         <div
           key={doc.id}
-          className="flex items-center gap-3 px-4 py-3.5 border-b border-surface-100 dark:border-surface-800 last:border-0 hover:bg-[#EEF6F1]/50 dark:hover:bg-surface-800/40 transition-colors group"
+          className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-3 sm:py-3.5 border-b border-surface-100 dark:border-surface-800 last:border-0 hover:bg-[#EEF6F1]/50 dark:hover:bg-surface-800/40 transition-colors group"
         >
           {/* Icon */}
           <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
@@ -126,22 +133,22 @@ export function DocumentLibrary({
 
           {/* Info */}
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-medium text-surface-900 dark:text-surface-100 truncate">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-medium text-sm sm:text-base text-surface-900 dark:text-surface-100 line-clamp-2 break-words sm:truncate leading-snug">
                 {doc.title}
               </span>
               {doc.is_published ? (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-[#E1F3E9] dark:bg-[#176B48]/25 text-[#176B48] dark:text-[#52C58F] border border-[#22A06B]/20">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#E1F3E9] dark:bg-[#176B48]/25 text-[#176B48] dark:text-[#52C58F] border border-[#22A06B]/20 shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#22A06B]" />
                   Published
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-medium bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 shrink-0">
                   Draft
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-3 mt-0.5 text-xs text-surface-500 dark:text-surface-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 text-xs text-surface-500 dark:text-surface-400">
               <span className="uppercase font-medium">{getFileTypeLabel(doc)}</span>
               <span className="flex items-center gap-1">
                 <Clock size={11} />
@@ -198,56 +205,68 @@ export function DocumentLibrary({
           </div>
 
           {/* Actions - Mobile menu */}
-          <div className="sm:hidden relative">
-            <button
-              onClick={() => setActiveMenu(activeMenu === doc.id ? null : doc.id)}
-              className="macos-btn-ghost p-2"
-              aria-label="Document actions"
+          <div className="sm:hidden flex-shrink-0">
+            <DropdownMenu
+              open={activeMenu === doc.id}
+              onOpenChange={(open) => setActiveMenu(open ? doc.id : null)}
             >
-              <MoreHorizontal size={16} />
-            </button>
-
-            {activeMenu === doc.id && (
-              <>
-                <div className="fixed inset-0 z-10" onClick={() => setActiveMenu(null)} />
-                <div className="absolute right-0 top-full mt-1 z-20 macos-card p-1 min-w-[160px] shadow-lg animate-scale-in">
-                  <button
-                    onClick={() => { onPreview(doc); setActiveMenu(null); }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="macos-btn-ghost min-w-[40px] min-h-[40px] p-2 justify-center"
+                  aria-label="Document actions"
+                >
+                  <MoreHorizontal size={17} />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                sideOffset={4}
+                avoidCollisions={true}
+                collisionPadding={8}
+                className="min-w-[165px] p-1 shadow-lg border border-[#DCE8E0] dark:border-[rgba(220,232,224,0.15)] bg-white/95 dark:bg-[#131E18]/95 backdrop-blur-md rounded-xl"
+              >
+                <DropdownMenuItem
+                  onSelect={() => onPreview(doc)}
+                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-surface-700 dark:text-surface-200 focus:bg-surface-100 dark:focus:bg-surface-800 rounded-lg cursor-pointer transition-colors"
+                >
+                  <Eye size={14} />
+                  <span>Preview</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={() => onEdit(doc)}
+                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-surface-700 dark:text-surface-200 focus:bg-surface-100 dark:focus:bg-surface-800 rounded-lg cursor-pointer transition-colors"
+                >
+                  <Edit3 size={14} />
+                  <span>Edit</span>
+                </DropdownMenuItem>
+                {doc.is_published ? (
+                  <DropdownMenuItem
+                    onSelect={() => onUnpublish(doc)}
+                    className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-amber-600 dark:text-amber-400 focus:bg-surface-100 dark:focus:bg-surface-800 rounded-lg cursor-pointer transition-colors"
                   >
-                    <Eye size={14} /> Preview
-                  </button>
-                  <button
-                    onClick={() => { onEdit(doc); setActiveMenu(null); }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
+                    <Upload size={14} />
+                    <span>Unpublish</span>
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem
+                    onSelect={() => onPublish(doc)}
+                    className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#22A06B] dark:text-[#52C58F] focus:bg-[#E1F3E9] dark:focus:bg-[#176B48]/20 rounded-lg cursor-pointer transition-colors"
                   >
-                    <Edit3 size={14} /> Edit
-                  </button>
-                  {doc.is_published ? (
-                    <button
-                      onClick={() => { onUnpublish(doc); setActiveMenu(null); }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-sm text-amber-600 dark:text-amber-400 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
-                    >
-                      <Upload size={14} /> Unpublish
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => { onPublish(doc); setActiveMenu(null); }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-sm text-[#22A06B] dark:text-[#52C58F] hover:bg-[#E1F3E9] dark:hover:bg-[#176B48]/20 rounded-lg transition-colors"
-                    >
-                      <Send size={14} /> Publish
-                    </button>
-                  )}
-                  <div className="my-1 border-t border-surface-200 dark:border-surface-700" />
-                  <button
-                    onClick={() => { onDelete(doc); setActiveMenu(null); }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
-                  >
-                    <Trash2 size={14} /> Delete
-                  </button>
-                </div>
-              </>
-            )}
+                    <Send size={14} />
+                    <span>Publish</span>
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuSeparator className="my-1 border-t border-surface-200 dark:border-surface-700" />
+                <DropdownMenuItem
+                  onSelect={() => onDelete(doc)}
+                  className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-600 dark:text-red-400 focus:text-red-700 focus:bg-red-50 dark:focus:bg-red-950/30 rounded-lg cursor-pointer transition-colors"
+                >
+                  <Trash2 size={14} />
+                  <span>Delete</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       ))}
